@@ -1,0 +1,11 @@
+services:
+  playlister:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./music:/music
+    environment:
+      - MUSIC_DIR=/music
+      - PORT=8080
+    restart: unless-stopped
